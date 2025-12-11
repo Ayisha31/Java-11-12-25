@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java</title>
+</head>
+<body>
+    <h2>Task 1.Change the text of a button when clicked.</h2>
+
+    <button onclick="this.innerText='Welcome to VTS!'">Click Me</button>
+
+     <h2>Task 2.Show an alert when the mouse enters a specific area.</h2>
+
+     <div onmouseenter="alert('Mouse entered!')" 
+     style="width:150px;height:80px;background:#ddd;">
+     Hover Here
+    </div>
+
+     <h2>Task 3.Detect when the user presses the "Enter" key.</h2>
+
+     <script>
+    document.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        alert("Enter pressed!");
+    }
+    });
+    </script>
+
+
+     <h2>Task 4.Change the background color of a page when a button is clicked.</h2>
+
+     <button onclick="document.body.style.background='orange'">
+Change Background
+</button>
+
+
+     <h2>Task 5.Toggle a password field between text and password.</h2>
+
+     <input type="password" id="pwd">
+<button onclick="toggle()">Show/Hide</button>
+
+<script>
+function toggle(){
+    let p = document.getElementById("pwd");
+    p.type = (p.type === "password") ? "text" : "password";
+}
+</script>
+
+     <h2>Task 6.Display the coordinates of the mouse pointer when moved.</h2>
+
+     <div id="out"></div>
+<script>
+document.onmousemove = function(e){
+    document.getElementById("out").innerText =
+    "X: " + e.clientX + " Y: " + e.clientY;
+}
+</script>
+
+     <h2>Task 7.Prevent the default behavior of a form submission.</h2>
+
+     <form onsubmit="event.preventDefault(); alert('Stopped!')">
+    <button>Submit</button>
+</form>
+
+     <h2>Task 8.Count the number of times a button is clicked.</h2>
+
+        <button onclick="count()">Click</button>
+        <p id="c">0</p>
+
+        <script>
+        let n = 0;
+        function count(){
+            n++;
+            document.getElementById("c").innerText = n;
+        }
+        </script>
+
+     <h2>Task 9.Create a button that disappears when clicked.  </h2>
+
+     <button onclick="this.style.display='none'">Hide Me</button>
+
+     <h2>Task 10.Toggle an element's visibility when another element is clicked.</h2>
+
+     <button onclick="toggleBox()">Show/Hide Box</button>
+<div id="box" style="width:100px;height:50px;background:red"></div>
+
+<script>
+function toggleBox(){
+    let b = document.getElementById("box");
+    b.style.display = (b.style.display === "none") ? "block" : "none";
+}
+</script>
+
+
+     <h2>Task 11.Play a sound when a button is clicked.</h2>
+
+     <audio id="snd" src="jingle_bell_rock.mp3"></audio>
+<button onclick="document.getElementById('snd').play()">Play</button>
+
+     <h2>Task 12.Display a loading animation when the page is loading.</h2>
+
+     <div id="load">Loading...</div>
+
+<script>
+window.onload = function(){
+    document.getElementById("load").style.display = "none";
+}
+</script>
+
+     <h2>Task 13.Change an image when a button is clicked.</h2>
+
+     <img id="pic" src="bir.jpg" width="150">
+<button onclick="document.getElementById('pic').src='imag3.jpg'">
+Change Image
+</button>
+
+     <h2>Task 14.Handle double-click on a button to change background color.</h2>
+
+     <button ondblclick="document.body.style.background='yellow'">
+Double Click Me
+</button>
+
+     <h2>Task 15.Detect when the user presses the Enter key in an input field.</h2>
+
+     <input id="txt" onkeydown="check(event)" placeholder="Press Enter">
+
+<script>
+function check(e){
+    if(e.key === "Enter") alert("Enter pressed!");
+}
+</script>
+
+     <h2>Task 16.Display a message when the mouse enters and leaves a box.</h2>
+
+     <div id="msg"></div>
+<div onmouseenter="msg('Entered')" 
+     onmouseleave="msg('Left')" 
+     style="width:120px;height:60px;background:#ccc;"></div>
+
+<script>
+function msg(t){ document.getElementById("msg").innerText = t; }
+</script>
+
+
+     <h2>Task 17.Create a keylogger that prints every key pressed on the keyboard.</h2>
+
+     <div id="keys"></div>
+
+<script>
+document.onkeydown = function(e){
+    document.getElementById("keys").innerText += e.key + " ";
+}
+</script>
+
+     <h2>Task 18.Show an alert when the user right-clicks anywhere on the page.</h2>
+    <script>
+     document.addEventListener("contextmenu", function(e)
+     {
+    e.preventDefault();
+    alert("Right click detected!");
+    });
+    </script>
+
+
+      <h2>Task 19.Disable a form submission using event.preventDefault().</h2>
+
+      <form id="f">
+    <button>Submit</button>
+</form>
+
+<script>
+document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Form disabled!");
+});
+</script>
+
+
+       <h2>Task 20.Create a form that validates input only when a field loses focus (blur).</h2>
+
+
+<body>
+
+<input id="name" placeholder="Enter your name" onblur="check()">
+<p id="msg" style="color:red;"></p>
+
+<script>
+function check(){
+    if(name.value === ""){
+        msg.innerText = "Name cannot be empty";
+    } else {
+        msg.innerText = "";
+    }
+}
+</script>
+
+</body>
+</html>
+
+    
+</body>
+</html>
